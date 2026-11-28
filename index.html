@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Minh Ánh &amp; Jung Hae In — Thiệp Cưới</title>
+
+  <!-- Bộ font hỗ trợ đầy đủ dấu tiếng Việt, bám sát từng mẫu:
+       - Great Vibes: thư pháp mềm mại cho tên Trang 1 & bộ số ngày tháng uốn lượn Trang 2
+       - Lora: serif sáng, số đều chiều cao cho dòng ngày "08 tháng 08, 2026" Trang 1
+       - Playfair Display Italic: cho dòng "The wedding of" căn giữa Trang 2
+       - Cormorant Garamond (regular + italic): cho tên in hoa dáng cao, dấu "&" nghiêng mờ và lời mời Trang 2
+       - Montserrat: chữ mảnh thoáng cho nút TAP TO OPEN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NHẠC NỀN: Tự phát ngay khi mở link & chạy liên tục sang Trang 2 -->
+  <audio id="bg-music" autoplay loop preload="auto" playsinline>
+    <source src="assets/nhac-cuoi.mp3" type="audio/mpeg" />
+    <source src="assets/nhac_cuoi.mp4" type="video/mp4" />
+  </audio>
+
+  <!-- ==================== THƯ VIỆN VECTOR CHI TIẾT (DÙNG CHUNG) ==================== -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true">
+    <defs>
+      <!-- Bộ lọc tạo vân giấy mỹ thuật mịn không cần ảnh nền -->
+      <filter id="fine-paper-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" />
+      </filter>
+
+      <!-- Gradient màu nước cho hoa rum trắng (Calla Lily) ở Trang 1 -->
+      <linearGradient id="calla-petal-main" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="48%" stop-color="#fbf8ef" />
+        <stop offset="82%" stop-color="#efe8d5" />
+        <stop offset="100%" stop-color="#ddd4bc" />
+      </linearGradient>
+
+      <linearGradient id="calla-petal-inner" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#f7f1de" />
+        <stop offset="55%" stop-color="#e7dec4" />
+        <stop offset="100%" stop-color="#cfc4a4" />
+      </linearGradient>
+
+      <linearGradient id="calla-spadix" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f9e29c" />
+        <stop offset="55%" stop-color="#e3bc5b" />
+        <stop offset="100%" stop-color="#b99038" />
+      </linearGradient>
+
+      <linearGradient id="leaf-sage-1" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#b9b59d" stop-opacity="0.88" />
+        <stop offset="55%" stop-color="#cbc8b3" stop-opacity="0.72" />
+        <stop offset="100%" stop-color="#e3e0cf" stop-opacity="0.45" />
+      </linearGradient>
+
+      <linearGradient id="leaf-sage-2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d4d1bc" stop-opacity="0.75" />
+        <stop offset="60%" stop-color="#b5b197" stop-opacity="0.62" />
+        <stop offset="100%" stop-color="#9e9b80" stop-opacity="0.8" />
+      </linearGradient>
+
+      <linearGradient id="stem-sage" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#c3bfa5" />
+        <stop offset="100%" stop-color="#9f9b80" />
+      </linearGradient>
+
+      <filter id="watercolor-soft" x="-12%" y="-12%" width="124%" height="124%">
+        <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-color="#9d937d" flood-opacity="0.16" />
+      </filter>
+
+      <!-- Gradient giấy kem vàng cho 2 cánh màn hoa tulip Trang 2 -->
+      <linearGradient id="curtain-paper-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#faebd0" />
+        <stop offset="55%" stop-color="#f5dfb9" />
+        <stop offset="100%" stop-color="#edd1a2" />
+      </linearGradient>
+
+      <!-- Gradient đổ bóng cánh hoa tulip vẽ khắc nét -->
+      <linearGradient id="tulip-petal-light" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fbf0da" stop-opacity="0.92" />
+        <stop offset="65%" stop-color="#f2dab1" stop-opacity="0.88" />
+        <stop offset="100%" stop-color="#e4c28f" stop-opacity="0.95" />
+      </linearGradient>
+
+      <linearGradient id="tulip-petal-mid" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f4ddb6" stop-opacity="0.92" />
+        <stop offset="100%" stop-color="#dfb984" stop-opacity="0.95" />
+      </linearGradient>
+
+      <!-- MẪU BÔNG HOA TULIP KHẮC NÉT CHI TIẾT (Dùng dựng 2 cánh màn Trang 2) -->
+      <g id="engraved-tulip-tall" stroke="#997955" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Cánh sau cùng -->
+        <path d="M-24,-10 C-30,-42 -16,-78 0,-94 C16,-78 30,-42 24,-10 Z" fill="url(#tulip-petal-mid)" stroke-width="1.2" />
+        <path d="M-12,-76 C-8,-56 -6,-34 -5,-12 M0,-90 C0,-62 0,-36 0,-10 M12,-76 C8,-56 6,-34 5,-12" fill="none" stroke-width="0.65" opacity="0.6" />
+        <!-- Cánh trái uốn mềm -->
+        <path d="M0,0 C-26,-4 -48,-24 -50,-56 C-52,-76 -42,-92 -28,-96 C-18,-84 -10,-62 -4,-30 Z" fill="url(#tulip-petal-light)" stroke-width="1.35" />
+        <!-- Nét khắc gân cánh trái -->
+        <path d="M-40,-68 C-34,-46 -22,-24 -8,-8 M-33,-82 C-26,-56 -16,-32 -6,-10 M-25,-88 C-18,-62 -11,-38 -4,-14 M-44,-52 C-38,-34 -28,-18 -14,-6" fill="none" stroke-width="0.7" opacity="0.65" />
+        <!-- Cánh phải uốn rủ nhẹ -->
+        <path d="M0,0 C28,-4 50,-26 52,-58 C53,-78 44,-90 30,-94 C18,-80 10,-58 4,-26 Z" fill="url(#tulip-petal-light)" stroke-width="1.35" />
+        <!-- Nét khắc gân cánh phải -->
+        <path d="M40,-66 C34,-44 22,-22 8,-8 M33,-80 C26,-54 16,-30 6,-10 M24,-86 C18,-60 11,-36 4,-14 M45,-50 C38,-32 28,-16 14,-5" fill="none" stroke-width="0.7" opacity="0.65" />
+        <!-- Cánh giữa phía trước ôm gọn đài hoa -->
+        <path d="M0,2 C-20,-2 -32,-22 -28,-54 C-24,-78 -10,-94 0,-100 C12,-94 24,-76 28,-52 C32,-20 20,-2 0,2 Z" fill="url(#tulip-petal-light)" stroke-width="1.4" />
+        <!-- Gân mềm đánh bóng trên cánh giữa -->
+        <path d="M0,-96 C-1,-66 -1,-34 0,0 M-10,-86 C-14,-58 -14,-30 -7,-4 M10,-86 C14,-58 14,-30 7,-4 M-18,-70 C-22,-46 -20,-24 -12,-4 M18,-70 C22,-46 20,-24 12,-4" fill="none" stroke-width="0.75" opacity="0.7" />
+        <!-- Viền nhún mềm đầu cánh -->
+        <path d="M-28,-96 C-34,-94 -38,-88 -36,-82 M30,-94 C36,-92 42,-86 40,-78" fill="none" stroke-width="1.05" opacity="0.8" />
+        <!-- Đế hoa -->
+        <path d="M-9,-2 C-4,6 4,6 9,-2" fill="none" stroke-width="1.5" />
+      </g>
+
+      <!-- MẪU BÔNG TULIP NỞ XÒE CỔ ĐIỂN -->
+      <g id="engraved-tulip-open" stroke="#997955" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Cánh nền phía sau -->
+        <path d="M-32,-14 C-44,-44 -34,-80 -10,-92 C0,-80 6,-44 0,-8 Z" fill="url(#tulip-petal-mid)" stroke-width="1.2" />
+        <path d="M32,-14 C44,-44 34,-80 10,-92 C0,-80 -6,-44 0,-8 Z" fill="url(#tulip-petal-mid)" stroke-width="1.2" />
+        <!-- Cánh giữa nở cao -->
+        <path d="M0,-6 C-24,-14 -34,-50 -22,-86 C-12,-98 12,-98 22,-86 C34,-50 24,-14 0,-6 Z" fill="url(#tulip-petal-light)" stroke-width="1.35" />
+        <path d="M0,-92 L0,-10 M-10,-86 C-14,-60 -12,-34 -6,-12 M10,-86 C14,-60 12,-34 6,-12" fill="none" stroke-width="0.7" opacity="0.65" />
+        <!-- Cánh ngoài bên trái xòe cong -->
+        <path d="M0,2 C-28,0 -56,-18 -64,-48 C-68,-64 -58,-76 -44,-74 C-28,-66 -16,-44 -4,-14 Z" fill="url(#tulip-petal-light)" stroke-width="1.35" />
+        <path d="M-52,-60 C-40,-42 -26,-24 -8,-6 M-42,-66 C-30,-48 -18,-28 -6,-10 M-56,-46 C-44,-28 -28,-14 -12,-3" fill="none" stroke-width="0.7" opacity="0.68" />
+        <!-- Cánh ngoài bên phải xòe cong -->
+        <path d="M0,2 C28,0 56,-18 64,-48 C68,-64 58,-76 44,-74 C28,-66 16,-44 4,-14 Z" fill="url(#tulip-petal-light)" stroke-width="1.35" />
+        <path d="M52,-60 C40,-42 26,-24 8,-6 M42,-66 C30,-48 18,-28 6,-10 M56,-46 C44,-28 28,-14 12,-3" fill="none" stroke-width="0.7" opacity="0.68" />
+        <!-- Cánh trước gợn sóng -->
+        <path d="M0,4 C-22,2 -34,-18 -26,-48 C-20,-64 -8,-72 0,-68 C8,-72 20,-64 26,-48 C34,-18 22,2 0,4 Z" fill="url(#tulip-petal-light)" stroke-width="1.4" />
+        <path d="M0,-66 L0,2 M-10,-60 C-14,-40 -12,-18 -6,0 M10,-60 C14,-40 12,-18 6,0 M-18,-48 C-20,-30 -16,-14 -10,0 M18,-48 C20,-30 16,-14 10,0" fill="none" stroke-width="0.72" opacity="0.72" />
+      </g>
+
+      <!-- BƯỚM KHẮC NÉT NHỎ GÓC TRÁI TRÊN -->
+      <g id="engraved-butterfly" stroke="#997955" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Cánh trên trái -->
+        <path d="M0,0 C-16,-22 -40,-24 -42,-8 C-43,4 -24,10 -4,4 Z" fill="url(#tulip-petal-light)" stroke-width="1.25" />
+        <!-- Cánh dưới trái -->
+        <path d="M-2,4 C-20,8 -32,20 -22,28 C-12,34 -2,22 0,8 Z" fill="url(#tulip-petal-mid)" stroke-width="1.15" />
+        <!-- Cánh trên phải -->
+        <path d="M2,-2 C12,-28 36,-34 42,-16 C45,-4 26,6 4,2 Z" fill="url(#tulip-petal-light)" stroke-width="1.25" />
+        <!-- Cánh dưới phải -->
+        <path d="M4,4 C22,6 34,18 24,26 C14,32 4,20 2,8 Z" fill="url(#tulip-petal-mid)" stroke-width="1.15" />
+        <!-- Gân cánh bướm -->
+        <path d="M-6,-2 C-18,-10 -28,-12 -36,-8 M-6,1 C-18,-2 -28,-2 -34,2 M-4,7 C-14,14 -18,18 -20,23 M6,-4 C18,-14 28,-18 36,-14 M6,0 C18,-4 28,-4 35,0 M6,7 C16,13 20,17 22,21" fill="none" stroke-width="0.65" opacity="0.72" />
+        <!-- Thân và râu -->
+        <path d="M0,-8 C-2,4 -1,14 2,20" stroke-width="2" />
+        <path d="M-1,-8 C-5,-18 -10,-22 -14,-22 M1,-8 C4,-18 8,-22 12,-23" fill="none" stroke-width="0.9" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ==================== TRANG 1: THIỆP HOA RUM TRẮNG (GIỐNG HÌNH 1) ==================== -->
+  <section id="page-1" class="page active">
+    <div class="p1-card-stage" id="open-card-area">
+      <!-- Nền vân giấy kem tinh tế + hoa chìm cực nhẹ -->
+      <svg class="p1-paper-texture" viewBox="0 0 800 800" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="800" height="800" filter="url(#fine-paper-grain)" />
+        <!-- Hoa văn nền mờ cực nhẹ giống chất liệu giấy thiệp cao cấp -->
+        <g opacity="0.065" stroke="#c4b59a" stroke-width="1.4" fill="none">
+          <path d="M120,660 C180,580 270,560 350,620 C290,680 190,700 120,660 Z" />
+          <path d="M460,120 C540,70 640,90 690,170 C610,210 510,190 460,120 Z" />
+          <path d="M240,140 C290,90 380,100 410,165 C350,200 270,190 240,140 Z" />
+          <path d="M510,610 C580,540 690,560 720,650 C640,690 540,670 510,610 Z" />
+        </g>
+      </svg>
+
+      <!-- Khung trung tâm giúp hoa 2 bên luôn ôm sát tên đẹp trên cả PC lẫn điện thoại -->
+      <div class="p1-inner-frame">
+
+        <!-- CỤM HOA RUM TRẮNG & LÁ MÀU NƯỚC BÊN TRÁI (VẼ CHI TIẾT 100% CODE) -->
+        <svg class="p1-calla p1-calla-left" viewBox="0 0 260 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g filter="url(#watercolor-soft)">
+            <!-- Lá mềm màu ô liu phía sau (lớp mờ sâu) -->
+            <path d="M-20,330 C18,265 76,200 132,165 C104,224 58,288 -12,350 Z" fill="url(#leaf-sage-2)" opacity="0.55" />
+            <path d="M-15,365 C45,315 112,268 164,242 C126,294 64,344 -10,388 Z" fill="url(#leaf-sage-1)" opacity="0.65" />
+            <path d="M-18,240 C12,175 44,118 82,74 C66,142 36,204 -14,262 Z" fill="url(#leaf-sage-1)" opacity="0.62" />
+            <path d="M-24,295 C26,258 84,225 142,208 C100,248 48,288 -20,322 Z" fill="url(#leaf-sage-2)" opacity="0.5" />
+            <!-- Gân lá thanh mảnh -->
+            <path d="M-10,336 C42,276 84,224 126,174 M-8,370 C50,324 102,282 154,248 M-12,248 C18,186 46,134 76,84" stroke="#9e9a82" stroke-width="0.9" opacity="0.45" stroke-linecap="round" />
+
+            <!-- Cuống hoa rum phía trên -->
+            <path d="M-10,325 C12,258 34,204 54,158" stroke="url(#stem-sage)" stroke-width="5.5" stroke-linecap="round" opacity="0.8" />
+            <path d="M-8,325 C14,258 36,204 56,158" stroke="#ebe6d6" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+
+            <!-- BÔNG HOA RUM TRẮNG LỚN (TRÊN TRÁI) -->
+            <g transform="translate(56, 152) rotate(14)">
+              <!-- Lòng phễu phía trong đổ bóng kem ấm -->
+              <path d="M-6,12 C-24,-16 -24,-68 -8,-102 C8,-122 30,-116 38,-96 C46,-74 28,-32 6,12 Z" fill="url(#calla-petal-inner)" />
+              <!-- Nhụy vàng mảnh (Spadix) vươn nhẹ từ lòng hoa -->
+              <path d="M0,4 C4,-24 12,-58 19,-82" stroke="url(#calla-spadix)" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M1,0 C5,-26 12,-56 18,-80" stroke="#fff4cc" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+              <!-- Cánh phễu trắng bên trái uốn cong mềm -->
+              <path d="M-4,16 C-28,-6 -40,-50 -28,-86 C-20,-108 -4,-118 14,-112 C2,-98 -4,-74 0,-42 C3,-18 2,2 -4,16 Z" fill="url(#calla-petal-main)" stroke="#e4dcc8" stroke-width="0.8" />
+              <!-- Cánh phễu trắng bên phải cuộn mở tạo đầu nhọn duyên dáng -->
+              <path d="M-4,16 C22,-4 44,-34 52,-68 C58,-90 52,-112 34,-118 C40,-98 30,-74 14,-56 C2,-42 -2,-12 -4,16 Z" fill="url(#calla-petal-main)" stroke="#dfd6c0" stroke-width="0.9" />
+              <!-- Nếp gân trắng mịn trên cánh -->
+              <path d="M-12,-14 C-18,-44 -18,-76 -6,-100 M8,-14 C22,-38 34,-66 38,-94 M16,-24 C30,-48 40,-72 44,-96" stroke="#d5ccb4" stroke-width="0.65" opacity="0.55" stroke-linecap="round" />
+              <!-- Viền sáng dọc mép cánh -->
+              <path d="M-28,-86 C-20,-108 -4,-118 14,-112 M34,-118 C48,-112 56,-92 51,-70" stroke="#ffffff" stroke-width="1.3" opacity="0.85" stroke-linecap="round" />
+            </g>
+
+            <!-- Cuống bông hoa rum nhỏ bên dưới -->
+            <path d="M-14,376 C14,334 36,296 58,266" stroke="url(#stem-sage)" stroke-width="4.5" stroke-linecap="round" opacity="0.75" />
+
+            <!-- BÔNG HOA RUM NHỎ / NỤ HELPING CÂN BỐ CỤC DƯỚI TRÁI -->
+            <g transform="translate(62, 264) rotate(36) scale(0.76)">
+              <path d="M-5,10 C-20,-16 -22,-62 -6,-94 C10,-110 28,-102 34,-82 C40,-60 22,-22 5,10 Z" fill="url(#calla-petal-inner)" />
+              <path d="M0,2 C4,-22 10,-52 16,-74" stroke="url(#calla-spadix)" stroke-width="5.8" stroke-linecap="round" />
+              <path d="M-4,14 C-24,-6 -34,-46 -22,-80 C-14,-98 0,-106 14,-100 C2,-86 -2,-64 1,-36 Z" fill="url(#calla-petal-main)" stroke="#e4dcc8" stroke-width="0.8" />
+              <path d="M-4,14 C20,-4 38,-32 46,-62 C52,-82 44,-102 28,-106 C34,-88 24,-66 12,-48 C2,-34 -2,-10 -4,14 Z" fill="url(#calla-petal-main)" stroke="#dfd6c0" stroke-width="0.9" />
+              <path d="M8,-14 C20,-36 30,-60 34,-84" stroke="#d5ccb4" stroke-width="0.65" opacity="0.55" />
+            </g>
+
+            <!-- Lá màu nước ôm phía trước góc dưới trái -->
+            <path d="M-24,415 C24,374 74,344 128,332 C84,374 34,408 -18,434 Z" fill="url(#leaf-sage-1)" opacity="0.72" />
+            <path d="M-12,420 C32,382 76,356 120,338" stroke="#9e9a82" stroke-width="0.85" opacity="0.48" />
+          </g>
+        </svg>
+
+        <!-- CỤM HOA RUM TRẮNG & LÁ MÀU NƯỚC BÊN PHẢI (VẼ CHI TIẾT 100% CODE) -->
+        <svg class="p1-calla p1-calla-right" viewBox="0 0 260 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g filter="url(#watercolor-soft)">
+            <!-- Lá mềm màu ô liu trải từ mép phải vào -->
+            <path d="M280,350 C235,280 182,216 118,176 C148,238 196,304 272,374 Z" fill="url(#leaf-sage-2)" opacity="0.58" />
+            <path d="M278,395 C215,342 152,298 92,272 C132,324 196,374 274,418 Z" fill="url(#leaf-sage-1)" opacity="0.68" />
+            <path d="M282,265 C252,196 218,136 176,92 C194,162 224,226 276,288 Z" fill="url(#leaf-sage-1)" opacity="0.6" />
+            <path d="M276,422 C228,390 176,368 124,360 C168,396 218,424 274,442 Z" fill="url(#leaf-sage-2)" opacity="0.62" />
+            <!-- Gân lá thanh mảnh -->
+            <path d="M270,358 C222,294 176,238 126,186 M268,400 C212,352 158,312 102,278 M272,272 C244,208 214,154 182,104" stroke="#9e9a82" stroke-width="0.9" opacity="0.45" stroke-linecap="round" />
+
+            <!-- Cuống hoa rum chính bên phải -->
+            <path d="M272,386 C244,316 218,258 194,208" stroke="url(#stem-sage)" stroke-width="5.5" stroke-linecap="round" opacity="0.8" />
+            <path d="M270,386 C242,316 216,258 192,208" stroke="#ebe6d6" stroke-width="1.4" stroke-linecap="round" opacity="0.6" />
+
+            <!-- BÔNG HOA RUM TRẮNG LỚN (BÊN PHẢI NGHIÊNG VÀO TRONG) -->
+            <g transform="translate(192, 202) rotate(-22) scale(-1, 1)">
+              <path d="M-6,12 C-24,-16 -24,-68 -8,-102 C8,-122 30,-116 38,-96 C46,-74 28,-32 6,12 Z" fill="url(#calla-petal-inner)" />
+              <path d="M0,4 C4,-24 12,-58 19,-82" stroke="url(#calla-spadix)" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M1,0 C5,-26 12,-56 18,-80" stroke="#fff4cc" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+              <path d="M-4,16 C-28,-6 -40,-50 -28,-86 C-20,-108 -4,-118 14,-112 C2,-98 -4,-74 0,-42 C3,-18 2,2 -4,16 Z" fill="url(#calla-petal-main)" stroke="#e4dcc8" stroke-width="0.8" />
+              <path d="M-4,16 C22,-4 44,-34 52,-68 C58,-90 52,-112 34,-118 C40,-98 30,-74 14,-56 C2,-42 -2,-12 -4,16 Z" fill="url(#calla-petal-main)" stroke="#dfd6c0" stroke-width="0.9" />
+              <path d="M-12,-14 C-18,-44 -18,-76 -6,-100 M8,-14 C22,-38 34,-66 38,-94" stroke="#d5ccb4" stroke-width="0.65" opacity="0.55" stroke-linecap="round" />
+              <path d="M-28,-86 C-20,-108 -4,-118 14,-112 M34,-118 C48,-112 56,-92 51,-70" stroke="#ffffff" stroke-width="1.3" opacity="0.85" stroke-linecap="round" />
+            </g>
+
+            <!-- Nụ hoa rum nhỏ vươn cao phía trên bên phải -->
+            <path d="M268,266 C250,224 236,192 224,162" stroke="url(#stem-sage)" stroke-width="3.6" stroke-linecap="round" opacity="0.7" />
+            <g transform="translate(222, 160) rotate(-14) scale(-0.62, 0.62)">
+              <path d="M-4,12 C-20,-16 -22,-62 -6,-94 C10,-110 28,-102 34,-82 C40,-60 22,-22 5,10 Z" fill="url(#calla-petal-inner)" />
+              <path d="M0,2 C4,-22 10,-52 16,-74" stroke="url(#calla-spadix)" stroke-width="5.5" stroke-linecap="round" />
+              <path d="M-4,14 C-24,-6 -34,-46 -22,-80 C-14,-98 0,-106 14,-100 C2,-86 -2,-64 1,-36 Z" fill="url(#calla-petal-main)" stroke="#e4dcc8" stroke-width="0.9" />
+              <path d="M-4,14 C20,-4 38,-32 46,-62 C52,-82 44,-102 28,-106 C34,-88 24,-66 12,-48 Z" fill="url(#calla-petal-main)" stroke="#dfd6c0" stroke-width="0.9" />
+            </g>
+          </g>
+        </svg>
+
+        <!-- NỘI DUNG CHỮ CHÍNH GIỮA TRANG 1 (Xếp dọc chuẩn hình mẫu + hiệu ứng rơi nhẹ) -->
+        <div class="p1-content">
+          <div class="p1-names-stack">
+            <h1 class="p1-name fall-item fall-1" id="p1-name-1">Minh Ánh</h1>
+            <span class="p1-amp fall-item fall-2">&amp;</span>
+            <h1 class="p1-name fall-item fall-3" id="p1-name-2">Thành Đạt</h1>
+          </div>
+
+          <!-- Biểu tượng hoa nhỏ tinh tế nằm giữa tên và ngày cưới (giống mẫu) -->
+          <div class="p1-ornament" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 25 C12 20, 9 15, 11 10 C12.5 7, 15.5 8, 16 12 C16.5 8, 19.5 7, 21 10 C23 15, 20 20, 16 25 Z" fill="#a88b6b" opacity="0.88" />
+              <path d="M16 25 C11 23, 6 20, 6 15 C9 15, 13 18, 16 25 Z" fill="#c6ae8f" opacity="0.75" />
+              <path d="M16 25 C21 23, 26 20, 26 15 C23 15, 19 18, 16 25 Z" fill="#c6ae8f" opacity="0.75" />
+              <circle cx="16" cy="14" r="1.6" fill="#f7eedc" />
+            </svg>
+          </div>
+
+          <!-- Dòng ngày cưới: "08 tháng 08, 2026" -->
+          <p class="p1-date" id="p1-date">08 tháng 08, 2026</p>
+
+          <!-- Nút mở thiệp thanh lịch -->
+          <button type="button" id="tap-to-open" class="tap-btn">
+            TAP TO OPEN
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRANG 2: THIỆP CHÍNH + MÀN HOA TULIP MỞ RA ==================== -->
+  <section id="page-2" class="page">
+    <main class="invitation-card">
+      <!-- Lớp vân giấy mịn cho Trang 2 -->
+      <svg class="p2-paper-texture" viewBox="0 0 430 900" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="430" height="900" filter="url(#fine-paper-grain)" />
+      </svg>
+
+      <!-- PHẦN TIÊU ĐỀ PHÍA TRÊN (Giống mẫu 100%) -->
+      <header class="card-header">
+        <!-- Dòng "The wedding of" căn đúng chính giữa -->
+        <p class="wedding-of" id="p2-wedding-of">The wedding of</p>
+
+        <!-- Ngày tháng năm xếp chéo góc phải (đúng font uốn mềm) -->
+        <div class="header-date" aria-label="Ngày cưới">
+          <span class="d-day" id="p2-day">08</span>
+          <span class="d-month" id="p2-month">08</span>
+          <span class="d-year" id="p2-year">26</span>
+        </div>
+
+        <!-- Tên cô dâu & chú rể + chữ "&" nghiêng mờ uốn mềm -->
+        <div class="couple-title-wrap">
+          <span class="bg-ampersand" aria-hidden="true">&amp;</span>
+          <h2 class="bride-name" id="p2-name-1">MINH ÁNH</h2>
+          <h2 class="groom-name" id="p2-name-2">THÀNH ĐẠT</h2>
+        </div>
+      </header>
+
+      <!-- KHU VỰC GIỮA: ẢNH CƯỚI + HOA KHẮC NÉT + 2 CÁNH MÀN HOA TULIP -->
+      <div class="reveal-stage">
+
+        <!-- NỘI DUNG BÊN TRONG (HÌNH 2) -->
+        <div class="inner-content">
+          <div class="photo-section">
+            <!-- Bóng giấy kem nghiêng nhẹ phía sau khung ảnh -->
+            <div class="photo-back-matte"></div>
+
+            <!-- CỤM HOA MẪU ĐƠN + 2 NHÁNH TULIP GÓC DƯỚI TRÁI (VẼ CHI TIẾT 100% CODE) -->
+            <svg class="floral-svg floral-left" viewBox="0 0 240 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g stroke="#a98e7b" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Cành vươn cao lên bông tulip 1 -->
+                <path d="M88,188 C66,144 50,104 54,58" stroke-width="1.35" />
+                <path d="M84,186 C54,158 34,132 32,102" stroke-width="1.2" />
+                <!-- Lá tulip mảnh ôm dọc thân -->
+                <path d="M68,148 C48,128 38,104 42,78 C54,102 62,124 68,148 Z" fill="#f7f0e7" stroke-width="1.05" />
+                <path d="M63,138 C52,120 45,104 44,86" stroke-width="0.65" opacity="0.65" />
+                <path d="M82,172 C70,144 72,112 86,88 C86,118 85,146 82,172 Z" fill="#f5ece2" stroke-width="1.05" />
+                <path d="M80,160 C76,136 77,114 84,96" stroke-width="0.65" opacity="0.65" />
+
+                <!-- Bông Tulip trên cùng -->
+                <g transform="translate(55, 58) rotate(8) scale(0.42)">
+                  <use href="#engraved-tulip-tall" />
+                </g>
+                <!-- Bông Tulip bên trái -->
+                <g transform="translate(32, 102) rotate(-28) scale(0.36)">
+                  <use href="#engraved-tulip-tall" />
+                </g>
+
+                <!-- Lá mẫu đơn quạt phía dưới & hai bên -->
+                <path d="M104,216 C144,204 184,206 216,224 C180,234 142,232 104,216 Z" fill="#f5ebe1" stroke-width="1.1" />
+                <path d="M114,218 C148,214 180,216 206,224 M142,216 L154,210 M166,216 L178,211 M148,220 L160,226 M172,221 L184,227" stroke-width="0.65" opacity="0.65" />
+                <path d="M82,220 C52,226 24,238 10,254 C38,250 64,240 82,220 Z" fill="#f5ebe1" stroke-width="1.1" />
+                <path d="M74,224 C50,232 30,242 16,251 M56,232 L44,228 M40,239 L28,236" stroke-width="0.65" opacity="0.65" />
+                <path d="M76,204 C44,196 20,202 8,214 C28,218 54,216 76,204 Z" fill="#f7efe6" stroke-width="1.05" />
+                <path d="M118,228 C146,236 172,250 186,266 C156,262 130,248 118,228 Z" fill="#f7efe6" stroke-width="1.05" />
+                <path d="M124,234 C146,244 166,254 178,262" stroke-width="0.65" opacity="0.6" />
+
+                <!-- BÔNG HOA MẪU ĐƠN (PEONY) NỞ LỚN NHIỀU LỚP CÁNH GÓC DƯỚI TRÁI -->
+                <g transform="translate(106, 198)">
+                  <!-- Lớp cánh ngoài lớn -->
+                  <path d="M-48,-16 C-62,-44 -34,-68 -8,-56 C8,-72 44,-64 46,-36 C68,-28 66,8 42,20 C44,44 12,52 -10,38 C-34,48 -60,28 -52,2 C-62,-4 -56,-12 -48,-16 Z" fill="#fbf6f0" stroke-width="1.25" />
+                  <!-- Đường đánh bóng cánh ngoài -->
+                  <path d="M-44,-22 C-34,-26 -24,-22 -16,-14 M-28,-46 C-20,-36 -14,-26 -10,-16 M12,-54 C10,-40 8,-28 6,-18 M34,-38 C26,-30 18,-22 12,-14 M48,-10 C36,-10 24,-8 14,-4 M38,18 C28,14 18,10 10,6 M14,34 C10,24 6,14 2,6 M-18,32 C-14,22 -10,12 -6,4 M-42,10 C-30,8 -20,4 -10,0" stroke-width="0.65" opacity="0.62" />
+
+                  <!-- Lớp cánh trung ôm vòng -->
+                  <path d="M-34,-10 C-42,-30 -20,-48 0,-38 C20,-50 42,-30 34,-6 C46,12 28,32 6,26 C-12,38 -38,24 -34,4 Z" fill="#f7efe6" stroke-width="1.2" />
+                  <path d="M-26,-16 C-18,-20 -10,-16 -4,-10 M-8,-32 C-4,-24 -2,-16 0,-10 M16,-32 C12,-24 8,-16 4,-10 M28,-10 C20,-8 12,-6 6,-4 M20,16 C14,12 8,8 4,4 M-6,22 C-4,14 -2,8 0,2 M-24,8 C-16,6 -10,4 -4,2" stroke-width="0.65" opacity="0.68" />
+
+                  <!-- Lớp cánh nhụy trong xoắn mềm -->
+                  <path d="M-18,-4 C-22,-18 -8,-28 4,-22 C18,-24 26,-10 18,4 C20,16 4,22 -6,14 C-18,16 -24,6 -18,-4 Z" fill="#fbf6f0" stroke-width="1.15" />
+                  <path d="M-10,-4 C-12,-12 -2,-18 6,-12 C12,-8 12,4 4,8 C-4,10 -12,4 -10,-4 Z" fill="#f5ebe1" stroke-width="1.05" />
+                  <path d="M-4,-4 C-2,-8 4,-8 6,-3 C7,2 1,5 -3,2 C-5,0 -5,-2 -4,-4" stroke-width="0.95" />
+                  <!-- Nhụy chấm nhẹ ở tâm -->
+                  <circle cx="0" cy="-2" r="1.2" fill="#a98e7b" />
+                  <circle cx="3" cy="0" r="1" fill="#a98e7b" />
+                  <circle cx="-2" cy="1" r="1" fill="#a98e7b" />
+                </g>
+              </g>
+            </svg>
+
+            <!-- NHÁNH HOA TULIP KHẮC NÉT CẠNH PHẢI (VẼ CHI TIẾT 100% CODE) -->
+            <svg class="floral-svg floral-right" viewBox="0 0 130 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g stroke="#a98e7b" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Thân cong từ mép phải -->
+                <path d="M126,188 C94,154 70,114 58,64" stroke-width="1.35" />
+                <path d="M118,178 C96,154 88,128 90,100" stroke-width="1.2" />
+                <!-- Lá dài mảnh -->
+                <path d="M98,154 C72,140 50,142 36,154 C56,160 78,160 98,154 Z" fill="#f6ede3" stroke-width="1.05" />
+                <path d="M90,154 C70,148 54,149 42,154" stroke-width="0.65" opacity="0.65" />
+                <path d="M108,166 C94,144 98,118 114,98 C114,124 114,146 108,166 Z" fill="#f6ede3" stroke-width="1.05" />
+                <!-- Bông tulip trên nghiêng sang trái -->
+                <g transform="translate(58, 64) rotate(-26) scale(0.42)">
+                  <use href="#engraved-tulip-tall" />
+                </g>
+                <!-- Bông tulip bên phải -->
+                <g transform="translate(90, 100) rotate(12) scale(0.36)">
+                  <use href="#engraved-tulip-tall" />
+                </g>
+              </g>
+            </svg>
+
+            <!-- KHUNG ẢNH CƯỚI POLAROID -->
+            <div class="polaroid-frame">
+              <img
+                src="assets/anh_cuoi.png"
+                data-base="assets/anh_cuoi.png"
+                alt="Ảnh cưới"
+                class="couple-photo auto-img"
+              />
+            </div>
+          </div>
+
+          <!-- LỜI MỜI BÊN DƯỚI ẢNH -->
+          <div class="invite-text-block">
+            <p class="invite-heading" id="p2-invite-heading">TRÂN TRỌNG KÍNH MỜI:</p>
+
+            <div class="guest-name-line" id="p2-guest-name"></div>
+
+            <p class="invite-subtext" id="p2-invite-subtext">
+              ĐẾN DỰ BỮA CƠM THÂN MẬT CHUNG VUI<br />
+              CÙNG GIA ĐÌNH CHÚNG TÔI
+            </p>
+          </div>
+
+          <!-- THÔNG TIN NGÀY GIỜ & ĐỊA ĐIỂM -->
+          <div class="event-details" id="p2-event-details">
+            <div class="divider-ornament">✦</div>
+
+            <div class="detail-box">
+              <p class="detail-label">THỜI GIAN TỔ CHỨC</p>
+              <p class="detail-main" id="p2-time-main">11:00 | Thứ Bảy, 08.08.2026</p>
+              <p class="detail-note" id="p2-time-lunar">(Nhằm ngày 26 tháng 06 năm Bính Ngọ)</p>
+            </div>
+
+            <div class="detail-box">
+              <p class="detail-label">ĐỊA ĐIỂM</p>
+              <p class="detail-main" id="p2-venue-name">Trung Tâm Tiệc Cưới Riverside Palace</p>
+              <p class="detail-note" id="p2-venue-address">360D Bến Vân Đồn, Quận 4, TP. Hồ Chí Minh</p>
+            </div>
+
+            <p class="closing-wish" id="p2-closing-wish">
+              Sự hiện diện của Quý vị là niềm vinh hạnh lớn cho gia đình chúng tôi!
+            </p>
+          </div>
+        </div>
+
+        <!-- LỚP MÀN 2 CÁNH HOA TULIP VẼ KHẮC CHI TIẾT 100% CODE (HÌNH 3) -->
+        <div class="floral-curtain-layer" id="floral-curtain">
+          <!-- CÁNH TRÁI -->
+          <div class="curtain-panel curtain-left">
+            <svg viewBox="0 0 265 560" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="tear-shadow-l" x="-10%" y="-5%" width="130%" height="112%">
+                  <feDropShadow dx="4" dy="3" stdDeviation="5" flood-color="#5d4630" flood-opacity="0.24" />
+                </filter>
+                <clipPath id="clip-panel-left">
+                  <path d="M0,45 C35,34 62,18 96,26 C128,34 152,58 164,92 C176,126 218,136 226,174 C232,208 198,236 202,272 C206,306 238,324 228,360 C218,392 186,404 198,434 C208,458 242,464 234,492 C226,518 196,536 184,560 L0,560 Z" />
+                </clipPath>
+              </defs>
+
+              <!-- Nền giấy xé kem vàng có bóng -->
+              <path d="M0,45 C35,34 62,18 96,26 C128,34 152,58 164,92 C176,126 218,136 226,174 C232,208 198,236 202,272 C206,306 238,324 228,360 C218,392 186,404 198,434 C208,458 242,464 234,492 C226,518 196,536 184,560 L0,560 Z"
+                    fill="url(#curtain-paper-grad)" stroke="#e7cca0" stroke-width="1.5" filter="url(#tear-shadow-l)" />
+
+              <!-- Toàn bộ họa tiết hoa tulip vẽ khắc cắt gọn trong mép giấy xé -->
+              <g clip-path="url(#clip-panel-left)" opacity="0.82">
+                <!-- Vân giấy nhẹ -->
+                <rect width="265" height="560" filter="url(#fine-paper-grain)" />
+
+                <!-- Con bướm nhỏ góc trái trên (giống mẫu) -->
+                <g transform="translate(46, 98) rotate(-22) scale(0.68)">
+                  <use href="#engraved-butterfly" />
+                </g>
+
+                <!-- Thân và lá dài vươn khắp cánh trái -->
+                <g stroke="#997955" fill="none" stroke-linecap="round">
+                  <!-- Thân bông tulip lớn phía trên -->
+                  <path d="M122,565 C118,450 116,335 124,220" stroke-width="3.2" />
+                  <path d="M124,565 C120,450 118,335 126,220" stroke="#f7e5c5" stroke-width="0.9" opacity="0.7" />
+                  <!-- Lá lớn cong sang trái -->
+                  <path d="M118,348 C76,300 40,264 12,248 C48,246 86,274 118,326 Z" fill="url(#tulip-petal-mid)" stroke-width="1.35" />
+                  <path d="M112,334 C80,294 50,268 22,254 M102,318 C76,286 52,266 30,256" stroke-width="0.7" opacity="0.6" />
+                  <!-- Lá uốn phải -->
+                  <path d="M124,390 C158,344 192,310 218,288 C186,332 156,374 124,412 Z" fill="url(#tulip-petal-mid)" stroke-width="1.3" />
+                  <path d="M128,396 C158,354 186,322 210,298" stroke-width="0.7" opacity="0.6" />
+
+                  <!-- Thân bông tulip trái giữa -->
+                  <path d="M58,565 C48,492 48,434 54,376" stroke-width="3" />
+                  <path d="M50,492 C20,454 6,412 4,370 C24,404 38,446 50,478 Z" fill="url(#tulip-petal-mid)" stroke-width="1.25" />
+
+                  <!-- Thân bông tulip phải dưới -->
+                  <path d="M148,565 C144,504 152,456 164,412" stroke-width="3" />
+                  <path d="M150,518 C184,484 214,458 232,444 C206,482 178,512 148,536 Z" fill="url(#tulip-petal-mid)" stroke-width="1.25" />
+                </g>
+
+                <!-- 1. Bông Tulip lớn ở giữa trên -->
+                <g transform="translate(126, 224) rotate(6) scale(1.12)">
+                  <use href="#engraved-tulip-tall" />
+                </g>
+
+                <!-- 2. Bông Tulip lớn ở trái dưới -->
+                <g transform="translate(56, 384) rotate(-14) scale(1.06)">
+                  <use href="#engraved-tulip-tall" />
+                </g>
+
+                <!-- 3. Bông Tulip nở xòe ở giữa dưới -->
+                <g transform="translate(166, 420) rotate(12) scale(1.04)">
+                  <use href="#engraved-tulip-open" />
+                </g>
+
+                <!-- 4. Cụm hoa Tulip lấp ló sát mép đáy -->
+                <g transform="translate(96, 566) rotate(-8) scale(0.95)">
+                  <use href="#engraved-tulip-open" />
+                </g>
+                <g transform="translate(194, 570) rotate(14) scale(0.88)">
+                  <use href="#engraved-tulip-tall" />
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- CÁNH PHẢI -->
+          <div class="curtain-panel curtain-right">
+            <svg viewBox="0 0 265 560" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="tear-shadow-r" x="-20%" y="-5%" width="130%" height="112%">
+                  <feDropShadow dx="-4" dy="3" stdDeviation="5" flood-color="#5d4630" flood-opacity="0.24" />
+                </filter>
+                <clipPath id="clip-panel-right">
+                  <path d="M265,0 C222,12 186,22 158,42 C132,62 124,96 106,124 C86,154 58,164 56,204 C54,242 86,268 78,306 C70,342 36,368 42,404 C48,438 86,448 70,480 C56,508 32,530 28,560 L265,560 Z" />
+                </clipPath>
+              </defs>
+
+              <!-- Nền giấy xé kem vàng có bóng -->
+              <path d="M265,0 C222,12 186,22 158,42 C132,62 124,96 106,124 C86,154 58,164 56,204 C54,242 86,268 78,306 C70,342 36,368 42,404 C48,438 86,448 70,480 C56,508 32,530 28,560 L265,560 Z"
+                    fill="url(#curtain-paper-grad)" stroke="#e7cca0" stroke-width="1.5" filter="url(#tear-shadow-r)" />
+
+              <!-- Toàn bộ họa tiết hoa tulip vẽ khắc cắt gọn trong mép giấy xé -->
+              <g clip-path="url(#clip-panel-right)" opacity="0.82">
+                <rect width="265" height="560" filter="url(#fine-paper-grain)" />
+
+                <!-- Thân và lá dài vươn dọc cánh phải -->
+                <g stroke="#997955" fill="none" stroke-linecap="round">
+                  <!-- Thân bông tulip cao nhất bên phải -->
+                  <path d="M214,565 C218,430 206,302 186,184" stroke-width="3.3" />
+                  <path d="M216,565 C220,430 208,302 188,184" stroke="#f7e5c5" stroke-width="0.9" opacity="0.7" />
+                  <!-- Lá vươn sang trái -->
+                  <path d="M198,320 C160,282 126,254 96,242 C126,278 160,312 198,342 Z" fill="url(#tulip-petal-mid)" stroke-width="1.35" />
+                  <path d="M192,326 C160,292 132,268 106,250" stroke-width="0.7" opacity="0.6" />
+                  <!-- Lá vươn lên mép phải -->
+                  <path d="M212,410 C236,360 256,312 264,264 C240,308 222,356 212,396 Z" fill="url(#tulip-petal-mid)" stroke-width="1.3" />
+
+                  <!-- Thân bông tulip nở lớn phía dưới -->
+                  <path d="M148,565 C154,502 148,448 138,396" stroke-width="3.1" />
+                  <path d="M148,496 C110,458 78,434 52,424 C84,460 116,490 148,516 Z" fill="url(#tulip-petal-mid)" stroke-width="1.25" />
+                  <path d="M148,504 C186,466 222,442 252,434 C222,472 186,502 150,524 Z" fill="url(#tulip-petal-mid)" stroke-width="1.25" />
+                </g>
+
+                <!-- 1. Bông Tulip lớn ở trên bên phải -->
+                <g transform="translate(184, 186) rotate(-12) scale(1.18)">
+                  <use href="#engraved-tulip-tall" />
+                </g>
+
+                <!-- 2. Bông Tulip nở xòe lớn ở giữa dưới -->
+                <g transform="translate(136, 404) rotate(-14) scale(1.15)">
+                  <use href="#engraved-tulip-open" />
+                </g>
+
+                <!-- 3. Cụm hoa Tulip nở sát mép đáy -->
+                <g transform="translate(104, 566) rotate(-10) scale(0.96)">
+                  <use href="#engraved-tulip-open" />
+                </g>
+                <g transform="translate(226, 562) rotate(12) scale(0.98)">
+                  <use href="#engraved-tulip-tall" />
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- CON DẤU SÁP VÀNG "LOVE" Ở CHÍNH GIỮA -->
+          <div class="wax-seal" id="wax-seal" title="Mở thiệp">
+            <div class="wax-seal-inner">
+              <span>Love</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- NÚT BẬT / TẮT NHẠC -->
+  <button id="music-toggle" class="music-btn" aria-label="Bật hoặc tắt nhạc">
+    <svg id="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
